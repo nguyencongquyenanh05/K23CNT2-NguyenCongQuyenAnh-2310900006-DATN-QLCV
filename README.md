@@ -1,14 +1,7 @@
-# NTU DMS — bản phát triển khoảng 60%
-
-Bản riêng ở ổ D, phát triển từ giao diện của bản F. Con số 60% là mốc phạm vi chức năng ước lượng, không phải kết quả đo hoặc xác nhận đã hoàn thiện 60% mọi yêu cầu. Đây không phải bản hoàn thiện dùng vận hành thật.
-
 ## Mở và chạy
 
 1. Cần .NET SDK 10.0.402 trở lên trong nhánh 10.0 và SQL Server Express đang chạy ở `.\SQLEXPRESS`.
 2. Mở `NtuDocumentManagement.sln` bằng Visual Studio. Chọn `NtuDocumentManagement.Web` → **Set as Startup Project**, nhấn **F5**. Trình duyệt mở `http://localhost:5096`.
-3. Hoặc nhấp đúp `CHAY-DEMO.cmd` trong thư mục này. Sau khi thấy ứng dụng đã chạy, mở địa chỉ trên. Chỉ dùng một cách chạy tại một thời điểm để tránh trùng cổng.
-4. Lần chạy đầu tự tạo database `NtuDocumentManagement_Progress60`, cấu trúc bảng, 12 tài khoản và 70 công văn giả lập. Tài khoản Windows cần quyền tạo database trên SQLEXPRESS. Không cần nhập file SQL từ bản F.
-5. Khi chuyển máy, sửa tên máy chủ trong `src/NtuDocumentManagement.Web/appsettings.json` nếu cần; giữ tên database riêng của bản này. Không dùng database của bản F. Bản này có kiểm tra tên database để tránh ghi nhầm.
 
 Mật khẩu ban đầu của 12 tài khoản demo: **qa1234**. Tài khoản: `admin`, `vanthu`, `lanhdao`, `truongcntt`, `canbocntt`, `tracuu`, `truongdaotao`, `canbodaotao`, `truongctsv`, `canboctsv`, `truongtaichinh`, `canbotaichinh`. Mật khẩu demo chỉ được khởi tạo lần đầu; khởi động lại không đặt lại mật khẩu. Tài khoản mới và đổi mật khẩu vẫn yêu cầu mật khẩu mạnh.
 
