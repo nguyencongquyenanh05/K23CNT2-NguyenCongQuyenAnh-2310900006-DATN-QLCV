@@ -26,8 +26,6 @@ Các nút của phần đang xây dựng vẫn giữ nguyên thiết kế; khi s
 
 `vanthu`: tạo công văn đến thuộc Khoa CNTT, tải PDF, đăng ký vào sổ → `truongcntt`: phân công `canbocntt`, đặt hạn xử lý → `canbocntt`: tiếp nhận, cập nhật tiến độ, tải tệp kết quả, nộp kết quả → `truongcntt`: yêu cầu bổ sung nếu cần, xác nhận, lưu vào hồ sơ cùng đơn vị. Dùng các cửa sổ riêng tư hoặc đăng xuất khi đổi tài khoản.
 
-Database, cookie đăng nhập, khóa bảo vệ dữ liệu, tệp đính kèm và cổng chạy đều riêng. Tệp và khóa nằm trong `src/NtuDocumentManagement.Web/App_Data`; không xóa nếu cần giữ tệp đã tải. Bản F và bản C không bị chỉnh sửa.
-
 ## Kiểm chứng ngày 26/11/2026
 
 - Build Release đạt: 0 lỗi, 0 cảnh báo. Cách chạy qua `Start-Demo.ps1` cũng đã khởi động được và trả trang đăng nhập HTTP 200.
