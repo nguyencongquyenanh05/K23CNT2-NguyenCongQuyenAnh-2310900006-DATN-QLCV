@@ -38,5 +38,3 @@ Database, cookie đăng nhập, khóa bảo vệ dữ liệu, tệp đính kèm 
 - Công văn đi: tạo, sửa, tệp và bình luận đạt. Trình duyệt và 10 yêu cầu thao tác trực tiếp đều báo đang xây dựng; database không phát sinh bước duyệt, số phát hành hoặc trạng thái công văn đi ngoài bản nháp.
 - Tùy chỉnh bộ quyền, khôi phục mật khẩu qua email và xuất Excel báo đang xây dựng; yêu cầu thay đổi bộ quyền không làm đổi quyền hiện tại.
 - Các ca nghiệp vụ ghi dữ liệu chạy trên database kiểm thử riêng. Database bàn giao vẫn có 12 tài khoản, 40 công văn đến và 30 bản nháp công văn đi mẫu, không có hồ sơ hoặc danh mục của đợt kiểm thử.
-
-Kết quả trên xác nhận các tình huống đã chạy, không phải chứng nhận hoàn thiện toàn bộ yêu cầu của bản đầy đủ. Con số 60% thể hiện phạm vi phiên bản phát triển đã thống nhất.
