@@ -1,0 +1,31 @@
+@model CatalogModel
+@foreach(var kind in new[]{"Urgency","AccessLevel"})
+{
+    var urgency = kind == "Urgency";
+    <section class="panel mt-4">
+        <h2>@(urgency ? "Độ khẩn" : "Mức hạn chế truy cập")</h2>
+        <p class="text-muted">Tên hiển thị tùy chỉnh, quy tắc nghiệp vụ do hệ thống kiểm soát. Mục đã được sử dụng chỉ đổi tên hoặc ngừng sử dụng; muốn đổi quy tắc hãy tạo mục mới.</p>
+        @foreach(var entry in Model.Entries.Where(e=>e.Kind==kind))
+        {
+            <form method="post" action="/Admin/Category" class="catalog-row" data-catalog-id="@entry.Id">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="kind" value="@kind"/><input type="hidden" name="id" value="@entry.Id"/>
+                <input name="name" value="@entry.Name" class="form-control" aria-label="Tên @entry.Name" maxlength="180" required/>
+                <select name="behavior" class="form-select" aria-label="Quy tắc @entry.Name">
+                    @if(urgency){@foreach(var u in Enum.GetValues<Urgency>()){<option value="@((int)u)" selected="@(entry.Behavior==(int)u)">@u.Vi()</option>}}
+                    else{<option value="0" selected="@(entry.Behavior==0)">Nội bộ theo phạm vi</option><option value="1" selected="@(entry.Behavior==1)">Hạn chế: quyền riêng và quan hệ hồ sơ</option>}
+                </select>
+                <label class="check-label"><input type="checkbox" name="active" value="true" checked="@entry.Active"/> Dùng</label>
+                <button class="btn btn-outline-primary btn-sm">Lưu</button>
+            </form>
+        }
+        <form method="post" action="/Admin/Category" class="catalog-row" data-new-catalog="@kind">
+            @Html.AntiForgeryToken()<input type="hidden" name="kind" value="@kind"/><input type="hidden" name="active" value="true"/>
+            <input name="name" class="form-control" aria-label="Tên @(urgency?"độ khẩn":"mức truy cập") mới" maxlength="180" required/>
+            <select name="behavior" class="form-select" aria-label="Quy tắc mới">
+                @if(urgency){@foreach(var u in Enum.GetValues<Urgency>()){<option value="@((int)u)">@u.Vi()</option>}}
+                else{<option value="0">Nội bộ theo phạm vi</option><option value="1">Hạn chế: quyền riêng và quan hệ hồ sơ</option>}
+            </select><button class="btn btn-primary btn-sm">Thêm @(urgency?"độ khẩn":"mức truy cập")</button>
+        </form>
+    </section>
+}

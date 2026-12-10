@@ -1,0 +1,15 @@
+**/bin/
+**/obj/
+**/App_Data/
+.vs/
+.local/
+*.user
+*.log
+TestResults/
+appsettings.Local.json
+demo-credentials.txt
+artifacts/
+**/__pycache__/
+
+# Intermediate PDF renders
+tmp/

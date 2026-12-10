@@ -1,0 +1,7 @@
+@model ForgotPasswordModel
+@inject Microsoft.Extensions.Configuration.IConfiguration AppConfiguration
+@inject Microsoft.AspNetCore.Hosting.IWebHostEnvironment HostEnvironment
+@{ViewData["Title"]="Khôi phục tài khoản";}
+<section class="standalone card"><span class="brand-mark mb-4">NTU</span><h1>Khôi phục tài khoản</h1><p>Nhập tên đăng nhập hoặc email đã được quản trị viên cấp. Nếu chưa cấu hình kênh email, liên hệ quản trị viên để xác minh danh tính và đặt lại mật khẩu.</p><form method="post"><div asp-validation-summary="All" class="text-danger" role="alert"></div><label asp-for="UserName">Tên đăng nhập hoặc email</label><input asp-for="UserName" class="form-control" required autocomplete="username" maxlength="254"/><button class="btn btn-primary mt-4">Yêu cầu khôi phục</button></form><a class="mt-3" href="/Account/Login">Trở về đăng nhập</a></section>
+
+@if(HostEnvironment.IsDevelopment() && AppConfiguration["Email:Mode"]=="Pickup"){<p class="text-center text-muted mx-3">Chế độ demo: thư khôi phục được lưu thành tệp .eml trên máy chủ, không gửi ra ngoài. Nhờ người chạy demo mở thư trong thư mục recovery-mail được cấu hình.</p>}

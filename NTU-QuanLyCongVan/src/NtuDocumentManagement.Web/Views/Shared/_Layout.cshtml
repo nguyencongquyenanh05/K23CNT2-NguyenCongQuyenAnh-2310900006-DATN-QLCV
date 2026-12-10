@@ -1,0 +1,42 @@
+@inject NtuDocumentManagement.Web.Services.SchoolInfo SchoolInfo
+@inject NtuDocumentManagement.Web.Services.ActorAccessor ActorAccessor
+@inject Microsoft.Extensions.Configuration.IConfiguration Configuration
+@{
+    var schoolName=await SchoolInfo.NameAsync();
+    var signedIn=User.Identity?.IsAuthenticated==true;
+    Actor? actor=signedIn ? await ActorAccessor.GetAsync(User) : null;
+    var current=ViewContext.RouteData.Values["controller"]?.ToString();
+    var demo=Configuration.GetValue<bool>("Demo:Enabled");
+}
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>@ViewData["Title"] · NTU — Quản lý công văn</title><script src="~/js/shell.js" asp-append-version="true"></script><link rel="stylesheet" href="~/lib/bootstrap/bootstrap.min.css"/><link rel="stylesheet" href="~/lib/icons/bootstrap-icons.min.css"/><link rel="stylesheet" href="~/css/fonts.css"/><link rel="stylesheet" href="~/css/site.css" asp-append-version="true"/></head>
+<body class="@(signedIn?"app-shell":"public-shell")">
+<a class="skip-link" href="#main">Đến nội dung chính</a>
+@if(signedIn && actor!=null)
+{
+<aside class="sidebar offcanvas-lg offcanvas-start" tabindex="-1" id="sidebar" aria-label="Điều hướng chính">
+ <a href="/" class="brand"><span class="brand-mark">N<span>T</span>U</span><span>QUẢN LÝ CÔNG VĂN<small>@schoolName</small></span></a>
+ <div class="sidebar-label">KHÔNG GIAN LÀM VIỆC</div><nav>
+ <a class="nav-item @(current=="Home"?"active":"")" href="/"><i aria-hidden="true" class="bi bi-grid-1x2"></i><span>Tổng quan</span></a>
+ @if(actor.Can("Incoming.View")){<a class="nav-item @(current=="Documents"&&Context.Request.Query["direction"]=="Incoming"?"active":"")" href="/Documents?direction=Incoming"><i aria-hidden="true" class="bi bi-inbox"></i><span>Công văn đến</span></a>}
+ @if(actor.Can("Outgoing.View")){<a class="nav-item @(current=="Documents"&&Context.Request.Query["direction"]=="Outgoing"?"active":"")" href="/Documents?direction=Outgoing"><i aria-hidden="true" class="bi bi-send"></i><span>Công văn đi</span></a>}
+ @if(actor.Can("Work.Process")){<a class="nav-item @(current=="Work"?"active":"")" href="/Work"><i aria-hidden="true" class="bi bi-check2-square"></i><span>Công việc của tôi</span></a>}
+ @if(actor.Can("Outgoing.Approve")){<a class="nav-item" href="/Documents?pendingMine=true"><i aria-hidden="true" class="bi bi-file-earmark-check"></i><span>Chờ phê duyệt</span></a>}
+ @if(actor.Can("Incoming.View")||actor.Can("Outgoing.View")){<a class="nav-item @(current=="Archive"?"active":"")" href="/Archive"><i aria-hidden="true" class="bi bi-archive"></i><span>Hồ sơ lưu trữ</span></a><a class="nav-item" href="/Documents"><i aria-hidden="true" class="bi bi-search"></i><span>Tra cứu</span></a>}
+ @if(actor.Can("Reports.View")){<a class="nav-item @(current=="Reports"?"active":"")" href="/Reports"><i aria-hidden="true" class="bi bi-bar-chart-line"></i><span>Báo cáo – thống kê</span></a>}
+ @if(actor.Can("Categories.Manage")||actor.Can("Users.Manage")||actor.Can("Audit.View")||actor.Can("Settings.Manage")){<div class="sidebar-label">QUẢN TRỊ HỆ THỐNG</div>}
+ @if(actor.Can("Categories.Manage")){<a class="nav-item" href="/Admin/Categories"><i aria-hidden="true" class="bi bi-collection"></i><span>Danh mục</span></a>}
+ @if(actor.Can("Users.Manage")){<a class="nav-item" href="/Admin/Users"><i aria-hidden="true" class="bi bi-people"></i><span>Người dùng & phân quyền</span></a>}
+ @if(actor.Can("Audit.View")){<a class="nav-item" href="/Admin/Audit"><i aria-hidden="true" class="bi bi-clock-history"></i><span>Nhật ký hệ thống</span></a>}
+ @if(actor.Can("Settings.Manage")){<a class="nav-item" href="/Admin/Settings"><i aria-hidden="true" class="bi bi-gear"></i><span>Cài đặt</span></a>}
+ </nav><div class="sidebar-footer"><span class="status-dot"></span> Hệ thống quản lý nội bộ<small>@(demo?"Môi trường trình diễn · Dữ liệu giả lập":"Không gian làm việc NTU")</small></div>
+</aside>
+<div class="workspace"><header class="topbar"><button type="button" class="icon-button d-none d-lg-inline-flex" data-sidebar-toggle aria-controls="sidebar" aria-expanded="true" aria-label="Thu gọn thanh điều hướng"><i class="bi bi-layout-sidebar" aria-hidden="true"></i></button><button class="btn icon-button d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-label="Mở điều hướng"><i aria-hidden="true" class="bi bi-list"></i></button><form action="/Documents" method="get" class="quick-search"><i aria-hidden="true" class="bi bi-search"></i><input name="q" aria-label="Tìm kiếm nhanh công văn" placeholder="Tìm công văn, số ký hiệu…"/><kbd>↵</kbd></form><div class="topbar-right"><span class="internal-label">@(demo?"BẢN DEMO":"NỘI BỘ")</span><a class="notification-button" href="/Notifications" aria-label="Thông báo"><i aria-hidden="true" class="bi bi-bell"></i><span id="notification-count" hidden>0</span></a><div class="dropdown"><button class="account-menu" data-bs-toggle="dropdown" aria-expanded="false"><span class="avatar">@User.Identity?.Name?[..1].ToUpper()</span><span class="account-name">@User.Identity?.Name<small>@(actor.SchoolScope?"Phạm vi toàn trường":"Phạm vi đơn vị")</small></span><i aria-hidden="true" class="bi bi-chevron-down"></i></button><ul class="dropdown-menu dropdown-menu-end"><li><a class="dropdown-item" href="/Account/Profile">Hồ sơ & đổi mật khẩu</a></li><li><form action="/Account/Logout" method="post">@Html.AntiForgeryToken()<button class="dropdown-item" type="submit">Đăng xuất</button></form></li></ul></div></div></header>
+<main id="main" class="main-content"><div class="breadcrumb-line">Không gian làm việc <i aria-hidden="true" class="bi bi-chevron-right"></i> @ViewData["Title"]</div>@await Html.PartialAsync("_Messages")@RenderBody()</main><footer class="text-center text-muted px-3 py-2 d-print-none"><small>© 2026 NTU DMS - NGUYEN CONG QUYEN ANH - 2310900006 - K23CNT2</small></footer><footer class="page-footer">NTU — Quản lý công văn <span>@schoolName · @(demo?"Dữ liệu minh họa":"Hệ thống nội bộ")</span></footer></div>
+}
+else {<main id="main">@await Html.PartialAsync("_Messages")@RenderBody()</main>}
+<script src="~/lib/bootstrap/bootstrap.bundle.min.js"></script><script src="~/lib/chart/chart.umd.js"></script><script src="~/lib/signalr/signalr.min.js"></script><script src="~/js/site.js" asp-append-version="true"></script>@await RenderSectionAsync("Scripts",required:false)
+</body></html>
+
+
+

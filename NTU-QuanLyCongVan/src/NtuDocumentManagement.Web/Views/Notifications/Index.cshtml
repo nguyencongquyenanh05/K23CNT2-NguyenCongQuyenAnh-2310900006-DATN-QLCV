@@ -1,0 +1,6 @@
+@model NotificationListModel
+@{ViewData["Title"]="Thông báo";}
+<div class="page-heading"><div><h1>Thông báo</h1><p>@Model.Unread thông báo chưa đọc · @Model.Total thông báo được phép xem.</p></div></div><section class="panel">@foreach(var n in Model.Items){<div class="notification-row @(!n.IsRead?"unread":"")"><span class="kpi-icon blue"><i aria-hidden="true" class="bi bi-bell"></i></span><div><strong>@n.Message</strong><small>@n.CreatedUtc.Local().ToString("dd/MM/yyyy HH:mm") · @(n.IsRead?"Đã đọc":"Chưa đọc")</small></div><form method="post" action="/Notifications/Read">@Html.AntiForgeryToken()<input type="hidden" name="id" value="@n.Id"/><input type="hidden" name="documentId" value="@n.DocumentId"/><button class="btn btn-outline-primary btn-sm">Mở hồ sơ</button></form></div>}@if(Model.Total==0){<div class="empty-state"><i aria-hidden="true" class="bi bi-bell-slash"></i><h2>Chưa có thông báo</h2><p>Thông báo phân công, duyệt và nhắc hạn sẽ xuất hiện tại đây.</p></div>}</section>
+
+<div class="pagination-bar"><span>Trang @Model.Page</span><div>@if(Model.Page>1){<a class="btn btn-light btn-sm" href="/Notifications?page=@(Model.Page-1)">← Trước</a>}@if(Model.Page*30<Model.Total){<a class="btn btn-light btn-sm" href="/Notifications?page=@(Model.Page+1)">Sau →</a>}</div></div>
+
