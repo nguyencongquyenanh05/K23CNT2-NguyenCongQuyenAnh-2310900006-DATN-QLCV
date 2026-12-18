@@ -9,7 +9,6 @@ Mật khẩu ban đầu của 12 tài khoản demo: **qa1234**. Tài khoản: `a
 
 | Nhóm | Trạng thái |
 | --- | --- |
-| Giao diện, trang, menu, biểu mẫu, CSS/JS, footer | Giữ nguyên mã giao diện từ bản F |
 | Đăng nhập, đăng xuất, đổi mật khẩu, phân quyền mặc định, phạm vi đơn vị | Đã triển khai |
 | Quản lý tài khoản, gán vai trò có sẵn, danh mục | Đã triển khai |
 | Công văn đến | Đã triển khai đầy đủ: nháp, tệp, đăng ký, phân công và công việc con, tiếp nhận, tiến độ, chuyển người, gia hạn, kết quả, bổ sung, xác nhận, lưu trữ và mở lại theo quyền |
